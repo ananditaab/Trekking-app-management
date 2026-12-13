@@ -51,6 +51,7 @@ Admin Dashboard
         <div class="card-body">
             <h4>Quick Actions</h4>
             <div class="d-grid gap-4">
+                <a href="{{ url_for('admin.add_trek') }}" class="btn btn-success">Add a Trek</a>
                 <a href="{{ url_for('admin.manage_treks') }}" class="btn btn-success">Manage Treks</a>
                 <a href="{{ url_for('admin.manage_staff') }}" class="btn btn-info">Manage Staff</a>
                 <a href="{{ url_for('admin.manage_users') }}" class="btn btn-dark">Manage Users</a>

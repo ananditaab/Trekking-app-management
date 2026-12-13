@@ -1,4 +1,5 @@
 from functools import wraps
+from datetime import date
 from flask import Blueprint, render_template, redirect, url_for, flash, request
 from flask_login import login_required, current_user
 from sqlalchemy import or_
@@ -154,6 +155,67 @@ def manage_treks():
         staff_members=staff_members,
         search=search
     )
+
+
+@admin_bp.route("/add-trek", methods=["GET", "POST"])
+@login_required
+@admin_required
+def add_trek():
+    staff_members = User.query.filter_by(role="staff", status="approved").all()
+
+    if request.method == "POST":
+        try:
+            duration = int(request.form.get("duration", ""))
+            total_slots = int(request.form.get("total_slots", ""))
+            start_date = date.fromisoformat(request.form.get("start_date", ""))
+            end_date = date.fromisoformat(request.form.get("end_date", ""))
+        except (TypeError, ValueError):
+            flash("Enter valid trek dates, duration, and slot count.")
+            return redirect(url_for("admin.add_trek"))
+
+        name = request.form.get("name", "").strip()
+        location = request.form.get("location", "").strip()
+        difficulty = request.form.get("difficulty", "")
+        status = request.form.get("status", "")
+        if (not name or not location or difficulty not in {"Easy", "Moderate", "Hard"}
+                or status not in {"pending", "approved", "open", "closed"}
+                or duration < 1 or total_slots < 1 or end_date < start_date):
+            flash("Check the trek details and try again.")
+            return redirect(url_for("admin.add_trek"))
+
+        staff_id = request.form.get("assigned_staff_id") or None
+        if staff_id:
+            try:
+                staff_id = int(staff_id)
+            except ValueError:
+                flash("Choose a valid staff member.")
+                return redirect(url_for("admin.add_trek"))
+            assigned_staff = User.query.filter_by(
+                id=staff_id, role="staff", status="approved"
+            ).first()
+            if assigned_staff is None:
+                flash("Choose an approved staff member.")
+                return redirect(url_for("admin.add_trek"))
+
+        trek = Trek(
+            name=name,
+            location=location,
+            difficulty=difficulty,
+            duration=duration,
+            total_slots=total_slots,
+            available_slots=total_slots,
+            start_date=start_date,
+            end_date=end_date,
+            description=request.form.get("description", "").strip(),
+            status=status,
+            assigned_staff_id=staff_id,
+        )
+        db.session.add(trek)
+        db.session.commit()
+        flash("Trek added successfully.")
+        return redirect(url_for("admin.manage_treks"))
+
+    return render_template("add_trek.html", staff_members=staff_members)
 
 
 @admin_bp.route("/assign-staff/<int:trek_id>", methods=["POST"])

@@ -31,9 +31,9 @@ Booking History
                         <td>{{ booking.status }}</td>
                         <td>{{ booking.booking_date.strftime('%d-%m-%Y') }}</td>
                         <td>
-                            <a href="{{ url_for('user.cancel_booking', booking_id=booking.id) }}" class="btn btn-danger btn-sm">
-                                Cancel
-                            </a>
+                            <form method="POST" action="{{ url_for('user.cancel_booking', booking_id=booking.id) }}">
+                                <button type="submit" class="btn btn-danger btn-sm">Cancel</button>
+                            </form>
                         </td>
                     </tr>
                     {% endfor %}

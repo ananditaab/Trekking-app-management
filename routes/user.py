@@ -1,7 +1,5 @@
 from flask import Blueprint, render_template, redirect, url_for, flash, request
 from flask_login import login_required, current_user
-from sqlalchemy import and_
-
 from extensions import db
 from models import Trek, Booking
 
@@ -52,7 +50,7 @@ def treks():
     return render_template("user_treks.html", treks=treks)
 
 
-@user_bp.route("/book/<int:trek_id>")
+@user_bp.route("/book/<int:trek_id>", methods=["POST"])
 @login_required
 def book_trek(trek_id):
     trek = Trek.query.get_or_404(trek_id)
@@ -92,7 +90,7 @@ def history():
     return render_template("history.html", bookings=bookings)
 
 
-@user_bp.route("/cancel/<int:booking_id>")
+@user_bp.route("/cancel/<int:booking_id>", methods=["POST"])
 @login_required
 def cancel_booking(booking_id):
     booking = Booking.query.get_or_404(booking_id)

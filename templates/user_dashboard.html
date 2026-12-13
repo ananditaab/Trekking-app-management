@@ -92,9 +92,9 @@ User Dashboard
                 <td>{{ trek.available_slots }}</td>
                 <td>{{ trek.status }}</td>
                 <td>
-                    <a href="{{ url_for('user.book_trek', trek_id=trek.id) }}" class="btn btn-success btn-sm">
-                        Book Trek
-                    </a>
+                    <form method="POST" action="{{ url_for('user.book_trek', trek_id=trek.id) }}">
+                        <button type="submit" class="btn btn-success btn-sm">Book Trek</button>
+                    </form>
                 </td>
             </tr>
         {% endfor %}
