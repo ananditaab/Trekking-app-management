@@ -8,9 +8,9 @@
         <div class="hero-image" role="img" aria-label="A mountain landscape ready to explore"></div>
         <div class="hero-shade"></div>
         <div class="hero-copy">
-            <span class="eyebrow"><span class="eyebrow-mark">✳</span> THE OUTDOORS IS CALLING</span>
-            <h1>Take the long way<br><em>to somewhere</em></h1>
-            <p>Fresh air, new heights, stories that stay with you. Find a trail that feels like yours.</p>
+            <span class="eyebrow"><span class="eyebrow-mark">✳</span> FIELD NOTES · HIMALAYAN TRAILS</span>
+            <h1>GO BEYOND<br><em>the familiar</em></h1>
+            <p>A little grit, a lot of sky, and a route worth remembering. Pick your climb and make the miles yours.</p>
             <div class="hero-actions">
                 {% if current_user.is_authenticated %}
                     {% if current_user.role == "admin" %}<a class="btn btn-trail" href="{{ url_for('admin.dashboard') }}">Explore your dashboard <span>↗</span></a>
@@ -22,21 +22,21 @@
                 {% endif %}
             </div>
         </div>
-        <div class="hero-note"><span>01 / 03</span><span class="note-rule"></span><span>WANDER FURTHER</span></div>
+        <div class="hero-note"><span>01 / 03</span><span class="note-rule"></span><span>YOUR NEXT EXPEDITION</span></div>
         <div class="hero-coordinates">HIMACHAL PRADESH · INDIA</div>
     </section>
 
     <section class="intro-section content-wrap">
-        <div class="section-kicker">YOUR NEXT CHAPTER STARTS OUT THERE</div>
+        <div class="section-kicker">NOT A TOUR. A STORY YOU WALK INTO.</div>
         <div class="intro-grid">
-            <h2>Not all those who<br> wander are <em>lost.</em></h2>
+            <h2>The best stories<br>begin <em>off map.</em></h2>
             <p>From misty forest paths to big Himalayan crossings, there’s a trail for every kind of curious. Pick your pace, gather your people, and let the mountains do the rest.</p>
         </div>
     </section>
 
     <section class="destination-section content-wrap">
         <div class="destination-heading">
-            <div><div class="section-kicker">A FEW PLACES TO BEGIN</div><h2>Find your <em>wild.</em></h2></div>
+            <div><div class="section-kicker">THREE TRAILS. ENDLESS WAYS TO FEEL SMALL.</div><h2>Choose your <em>altitude.</em></h2></div>
             {% if current_user.is_authenticated and current_user.role == "user" %}<a class="text-link" href="{{ url_for('user.dashboard') }}">Browse all treks <span>↗</span></a>
             {% elif not current_user.is_authenticated %}<a class="text-link" href="{{ url_for('auth.register') }}">See where you can go <span>↗</span></a>{% endif %}
         </div>
@@ -49,3 +49,5 @@
     <section class="closing-strip"><span>GO LIGHT. GO FAR.</span><span>THE MOUNTAINS ARE WAITING <span class="closing-arrow">↗</span></span></section>
 </main>
 {% endblock %}
+
+
