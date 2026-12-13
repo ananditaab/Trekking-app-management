@@ -1,22 +1,21 @@
-<nav class="navbar mb-3 navbar-light bg-light text-center">
-    <div class="container-fluid">
-        <span class="navbar-brand mb-0 h1">
-            <a href="{{ url_for('main.index') }}">Home</a>
-            <a href="{{ url_for('auth.login') }}">Login</a>
-            <a href="{{ url_for('auth.register') }}">Register</a>
-
-            {% if current_user.is_authenticated %}
-                {% if current_user.role == "admin" %}
-                    <a href="{{ url_for('admin.dashboard') }}">Admin Dashboard</a>
-                {% elif current_user.role == "staff" %}
-                    <a href="{{ url_for('staff.dashboard') }}">Staff Dashboard</a>
-                {% elif current_user.role == "user" %}
-                    <a href="{{ url_for('user.dashboard') }}">User Dashboard</a>
-                    <a href="{{ url_for('user.treks') }}">All Treks</a>
-                    <a href="{{ url_for('user.history') }}">History</a>
+<nav class="navbar navbar-expand-lg trail-nav">
+    <div class="container">
+        <a class="navbar-brand trail-brand" href="{{ url_for('main.index') }}"><span class="brand-icon">↟</span><span>trail<span class="brand-light">bound</span><small>FIND YOUR OUTSIDE</small></span></a>
+        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#trailNav" aria-controls="trailNav" aria-expanded="false" aria-label="Toggle navigation"><span class="navbar-toggler-icon"></span></button>
+        <div class="collapse navbar-collapse" id="trailNav">
+            <div class="navbar-nav ms-auto align-items-lg-center">
+                <a class="nav-link" href="{{ url_for('main.index') }}">Home</a>
+                {% if current_user.is_authenticated %}
+                    {% if current_user.role == "admin" %}<a class="nav-link" href="{{ url_for('admin.dashboard') }}">Admin</a>
+                    {% elif current_user.role == "staff" %}<a class="nav-link" href="{{ url_for('staff.dashboard') }}">My treks</a>
+                    {% elif current_user.role == "user" %}<a class="nav-link" href="{{ url_for('user.dashboard') }}">Explore</a><a class="nav-link" href="{{ url_for('user.treks') }}">All treks</a><a class="nav-link" href="{{ url_for('user.history') }}">My bookings</a>{% endif %}
+                    <span class="nav-welcome">HI, {{ current_user.name.split(' ')[0] | upper }}</span>
+                    <a class="nav-link nav-cta" href="{{ url_for('auth.logout') }}">Sign out <span>↗</span></a>
+                {% else %}
+                    <a class="nav-link" href="{{ url_for('auth.login') }}">Sign in</a>
+                    <a class="nav-link nav-cta" href="{{ url_for('auth.register') }}">Join the trail <span>↗</span></a>
                 {% endif %}
-                <a href="{{ url_for('auth.logout') }}">Logout</a>
-            {% endif %}
-        </span>
+            </div>
+        </div>
     </div>
 </nav>

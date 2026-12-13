@@ -7,7 +7,6 @@ from extensions import db
 from models import Trek, User, Booking
 
 admin_bp = Blueprint("admin", __name__)
-from datetime import datetime
 
 
 def admin_required(func):
@@ -156,41 +155,6 @@ def manage_treks():
         search=search
     )
 
-@admin_bp.route("/add-trek", methods=["GET", "POST"])
-@login_required
-@admin_required
-def add_trek():
-    if request.method == "POST":
-        name = request.form["name"]
-        location = request.form["location"]
-        difficulty = request.form["difficulty"]
-        duration = int(request.form["duration"])
-        total_slots = int(request.form["total_slots"])
-        start_date = datetime.strptime(request.form["start_date"], "%Y-%m-%d").date()
-        end_date = datetime.strptime(request.form["end_date"], "%Y-%m-%d").date()
-        description = request.form["description"]
-        status = request.form["status"]
-
-        trek = Trek(
-            name=name,
-            location=location,
-            difficulty=difficulty,
-            duration=duration,
-            total_slots=total_slots,
-            available_slots=total_slots,
-            start_date=start_date,
-            end_date=end_date,
-            description=description,
-            status=status
-        )
-
-        db.session.add(trek)
-        db.session.commit()
-
-        flash("New trek added successfully.")
-        return redirect(url_for("admin.dashboard"))
-
-    return render_template("add_trek.html")
 
 @admin_bp.route("/assign-staff/<int:trek_id>", methods=["POST"])
 @login_required
